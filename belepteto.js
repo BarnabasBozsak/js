@@ -91,6 +91,6 @@ if(kezdo !== null & veg !== null)
     console.log(`A tanuló érkezése és távozása között ${Math.floor(eltelt/60)} óra ${eltelt % 60} perc telt el.`)
 }
 else{
-    console.log("Ilyen azonosítójú tanuló aznap nem volt az iskolában")
+    console.log("Ilyen azonosítójú tanuló aznap nem volt az iskolában.")
 }
 
