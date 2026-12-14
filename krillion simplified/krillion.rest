@@ -1,0 +1,17 @@
+GET http://localhost:3000/api/krillion HTTP/1.1
+###
+POST http://localhost:3000/api/krillion HTTP/1.1
+
+Content-Type: application/json
+{
+    "question":"How old am I?"
+}
+###
+GET http://localhost:3000/api/krillion/1 HTTP/1.1
+###
+PUT http://localhost:3000/api/krillion/1 HTTP/1.1
+
+Content-Type: application/json
+{
+    "question":"What are you?"
+}
