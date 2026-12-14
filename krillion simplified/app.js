@@ -19,32 +19,48 @@ const questions = [
     }
 ]
 const answers = []
-
-app.get("/api/krillion", (req,res) =>{
-    res.json(questions)
+// get all questions + add new question
+app.post("/api/krillion", (req,res) =>{
+    const {question} = req.body
+    if(!question) return res.status(400).send("Question is required")
+    const id = Math.max(...questions.map(q => q.id),0) + 1
+    const newQuestion = {id,question: question}
+    questions.push(newQuestion)
+    res.status(201).json({
+        created:newQuestion,
+        questions
+    })
 })
-// app.post("/api/krillion", (req,res) =>{
-//     const {question} = req.body
-//     if(!question) return res.status(400).send("Question is required")
-//     const id = Math.max(...questions.map(q => q.id),0) + 1
-//     const newQuestion = {id,question}
-//     questions.push(newQuestion)
-//     res.status(201).json(newQuestion)
-// })
-app.get("/api/krillion/:id",(req,res) => {
+// search, modify, delete by id
+app.get("/api/krillion/:id",(req,res) =>{
     const id = +req.params.id
-    const question = questions.find(q => q.id === id)
-    if(!question) return res.status(400).send({message:"This question doesnt exist"})
-    res.status(201).json(question)
+    const existing = questions.find(q => q.id === id)
+    if(!existing) return res.status(400).send({message:"This question doesnt exist"})
+    res.status(200).json(existing)
 })
 app.put("/api/krillion/:id",(req,res) => {
     const id = +req.params.id
-    const search = questions.find(q => q.id === id)
-    if(!search) return res.status(400).send({message:"This question doesn't exist"})
+    const existing = questions.find(q => q.id === id)
+    if(!existing) return res.status(400).send({message:"This question doesn't exist"})
     const {modifiedQuestion} = req.body
-    questions.question = modifiedQuestion
-    res.status(201).send(modifiedQuestion)
+    if(!modifiedQuestion)
+    {
+    return res.status(400).send({message:"modifiedQuestion is required"})
+    }
+    existing.question = modifiedQuestion
+    res.status(200).json(existing)    
 })
+app.delete("/api/krillion/:id",(req,res) =>{
+    const id = +req.params.id
+    const index = questions.findIndex(f => f.id === id)
+    if(index === -1)
+    {
+        res.status(400).send({message:"This question doesn't exist"})
+    }
+    questions.splice(index,1)
+    res.status(201).send({message:"Successfull deletion"})
+})
+
 app.listen(PORT, () =>{
     console.log(`Server is running on port http://localhost:${PORT}`)
 })
